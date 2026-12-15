@@ -128,6 +128,19 @@
   .card .desc{flex:1}
   .card .go{align-self:flex-start}
   .searchbox{position:sticky;top:8px;z-index:40;background:var(--bg);padding:6px 0}
+
+  .dlrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .card .go{background:var(--accent);color:var(--accent-ink);padding:8px 18px;border-radius:999px}
+  .official{display:inline-block;padding:8px 16px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:16px;text-decoration:none;background:var(--surface)}
+  .official:active{background:var(--accent-soft)}
+  #helpBtn{background:#fff;color:#0b6e63;border:2px solid #0b6e63;border-radius:999px;padding:7px 18px;font-size:15px;font-weight:800;cursor:pointer;margin-left:8px}
+  #helpModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;padding:18px;overflow:auto}
+  #helpModal.show{display:block}
+  .helpbox{max-width:640px;margin:24px auto;background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;font-size:18px;line-height:1.75}
+  .helpbox h2{margin-top:0}
+  .helpbox ol{padding-left:26px}
+  .helpbox li{margin:10px 0}
+  #helpClose{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 28px;font-weight:800;font-size:17px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -140,7 +153,7 @@
   <div class="hotline">📥 我的下载频道：<a href="https://t.me/qingchen150" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">清晨工具箱 t.me/qingchen150</a>，软件安装包会发到这个频道里，进频道就能下载。</div>
   <div style="text-align:center;margin:12px 0 0;">
     <button id="tipBtn" type="button" style="background:#e2574c;color:#fff;border:0;border-radius:999px;padding:10px 26px;font-size:16px;font-weight:800;cursor:pointer;">打赏支持</button>
-    <button id="installBtn" type="button" style="background:#0b6e63;color:#fff;border:0;border-radius:999px;padding:7px 20px;font-size:14px;cursor:pointer;margin-left:8px;">装到桌面</button>
+    <button id="installBtn" type="button" style="background:#0b6e63;color:#fff;border:0;border-radius:999px;padding:7px 20px;font-size:14px;cursor:pointer;margin-left:8px;">装到桌面</button><button id="helpBtn" type="button">不会用电报？看这里</button>
   </div>
 
   <div class="searchbox">
@@ -217,12 +230,12 @@
 <article class="card" data-cat="工具" data-search="舒心睡眠 1.0.2 android 助眠白噪音/故事/冥想 工具"><span class="tile" style="background:linear-gradient(145deg,#c9a24d,#a67c2e)">工</span><span class="card-body"><b>舒心睡眠 1.0.2</b><span class="plat">Android</span><span class="desc">助眠白噪音/故事/冥想</span><a class="go" href="https://t.me/qingchen150/7" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="琅琅配音 网站 免费文本转语音，30多种语言 工具"><span class="tile" style="background:linear-gradient(145deg,#c9a24d,#a67c2e)">工</span><span class="card-body"><b>琅琅配音</b><span class="plat">网站</span><span class="desc">免费文本转语音，30多种语言</span><a class="go" href="https://t.me/qingchen150/70" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="idm 6.43 windows 多线程下载管理器 工具"><span class="tile" style="background:linear-gradient(145deg,#5f7f8a,#3d5a66)">工</span><span class="card-body"><b>IDM 6.43</b><span class="plat">Windows</span><span class="desc">多线程下载管理器</span><a class="go" href="https://t.me/qingchen150/71" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="工具" data-search="fdm windows / macos / android / linux 免费bt下载器 工具"><span class="tile" style="background:linear-gradient(145deg,#8a9a5b,#5f7038)">工</span><span class="card-body"><b>FDM</b><span class="plat">Windows / macOS / Android / Linux</span><span class="desc">免费BT下载器</span><a class="go" href="https://t.me/qingchen150/72" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
+<article class="card" data-cat="工具" data-search="fdm windows / macos / android / linux 免费bt下载器 工具"><span class="tile" style="background:linear-gradient(145deg,#8a9a5b,#5f7038)">工</span><span class="card-body"><b>FDM</b><span class="plat">Windows / macOS / Android / Linux</span><span class="desc">免费BT下载器</span><a class="go" href="https://t.me/qingchen150/72" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://www.freedownloadmanager.org/download.htm" target="_blank" rel="noopener">官网下载</a></span></article>
 <article class="card" data-cat="工具" data-search="imfile windows 全能下载工具 工具"><span class="tile" style="background:linear-gradient(145deg,#5f7f8a,#3d5a66)">工</span><span class="card-body"><b>imFile</b><span class="plat">Windows</span><span class="desc">全能下载工具</span><a class="go" href="https://t.me/qingchen150/73" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="工具" data-search="pixpin windows 截图/长截图/贴图/ocr 工具"><span class="tile" style="background:linear-gradient(145deg,#8a9a5b,#5f7038)">工</span><span class="card-body"><b>PixPin</b><span class="plat">Windows</span><span class="desc">截图/长截图/贴图/OCR</span><a class="go" href="https://t.me/qingchen150/74" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
+<article class="card" data-cat="工具" data-search="pixpin windows 截图/长截图/贴图/ocr 工具"><span class="tile" style="background:linear-gradient(145deg,#8a9a5b,#5f7038)">工</span><span class="card-body"><b>PixPin</b><span class="plat">Windows</span><span class="desc">截图/长截图/贴图/OCR</span><a class="go" href="https://t.me/qingchen150/74" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://pixpin.cn/" target="_blank" rel="noopener">官网下载</a></span></article>
 <article class="card" data-cat="工具" data-search="powertoys windows 微软系统增强工具集 工具"><span class="tile" style="background:linear-gradient(145deg,#5ba8a0,#2f7d78)">工</span><span class="card-body"><b>PowerToys</b><span class="plat">Windows</span><span class="desc">微软系统增强工具集</span><a class="go" href="https://t.me/qingchen150/75" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="工具" data-search="hibit uninstaller v4.0.10 windows 免费卸载 工具"><span class="tile" style="background:linear-gradient(145deg,#6b8fc7,#3f63a3)">工</span><span class="card-body"><b>HiBit Uninstaller v4.0.10</b><span class="plat">Windows</span><span class="desc">免费卸载</span><a class="go" href="https://t.me/qingchen150/76" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="工具" data-search="bandizip windows / macos 解压，30多种格式 工具"><span class="tile" style="background:linear-gradient(145deg,#e0786e,#c2504a)">工</span><span class="card-body"><b>BandiZip</b><span class="plat">Windows / macOS</span><span class="desc">解压，30多种格式</span><a class="go" href="https://t.me/qingchen150/77" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
+<article class="card" data-cat="工具" data-search="hibit uninstaller v4.0.10 windows 免费卸载 工具"><span class="tile" style="background:linear-gradient(145deg,#6b8fc7,#3f63a3)">工</span><span class="card-body"><b>HiBit Uninstaller v4.0.10</b><span class="plat">Windows</span><span class="desc">免费卸载</span><a class="go" href="https://t.me/qingchen150/76" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://www.hibitsoft.ir/Uninstaller.html" target="_blank" rel="noopener">官网下载</a></span></article>
+<article class="card" data-cat="工具" data-search="bandizip windows / macos 解压，30多种格式 工具"><span class="tile" style="background:linear-gradient(145deg,#e0786e,#c2504a)">工</span><span class="card-body"><b>BandiZip</b><span class="plat">Windows / macOS</span><span class="desc">解压，30多种格式</span><a class="go" href="https://t.me/qingchen150/77" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://www.bandisoft.com/bandizip/" target="_blank" rel="noopener">官网下载</a></span></article>
 <article class="card" data-cat="工具" data-search="purecodec windows 影音解码包 工具"><span class="tile" style="background:linear-gradient(145deg,#a06b9e,#7a4a78)">工</span><span class="card-body"><b>PureCodec</b><span class="plat">Windows</span><span class="desc">影音解码包</span><a class="go" href="https://t.me/qingchen150/78" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="winntsetup v5.3.5 windows 系统安装器 工具"><span class="tile" style="background:linear-gradient(145deg,#e8a04c,#d97b2b)">工</span><span class="card-body"><b>WinNTSetup v5.3.5</b><span class="plat">Windows</span><span class="desc">系统安装器</span><a class="go" href="https://t.me/qingchen150/79" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="game runtime libraries package windows 游戏运行库合集 工具"><span class="tile" style="background:linear-gradient(145deg,#c9a24d,#a67c2e)">工</span><span class="card-body"><b>Game Runtime Libraries Package</b><span class="plat">Windows</span><span class="desc">游戏运行库合集</span><a class="go" href="https://t.me/qingchen150/80" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
@@ -236,7 +249,7 @@
 <article class="card" data-cat="工具" data-search="991ex 7.7.6.158 android 工具，含广告开关 工具"><span class="tile" style="background:linear-gradient(145deg,#5ba8a0,#2f7d78)">工</span><span class="card-body"><b>991EX 7.7.6.158</b><span class="plat">Android</span><span class="desc">工具，含广告开关</span><a class="go" href="https://t.me/qingchen150/84" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="电视TV" data-search="橘汁tv 3.0.2.7 android tv应用 电视TV"><span class="tile" style="background:linear-gradient(145deg,#e8a04c,#d97b2b)">视</span><span class="card-body"><b>橘汁TV 3.0.2.7</b><span class="plat">Android</span><span class="desc">TV应用</span><a class="go" href="https://t.me/qingchen150/53" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="wps office 26.11.2 android 办公，解锁高级版 工具"><span class="tile" style="background:linear-gradient(145deg,#d97b9c,#b34a72)">工</span><span class="card-body"><b>WPS Office 26.11.2</b><span class="plat">Android</span><span class="desc">办公，解锁高级版</span><a class="go" href="https://t.me/qingchen150/85" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="畅听音频" data-search="musicfree 1.0.1 android 开源音乐播放器 工具"><span class="tile" style="background:linear-gradient(145deg,#e0786e,#c2504a)">听</span><span class="card-body"><b>MusicFree 1.0.1</b><span class="plat">Android</span><span class="desc">开源音乐播放器</span><a class="go" href="https://t.me/qingchen150/118" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
+<article class="card" data-cat="畅听音频" data-search="musicfree 1.0.1 android 开源音乐播放器 工具"><span class="tile" style="background:linear-gradient(145deg,#e0786e,#c2504a)">听</span><span class="card-body"><b>MusicFree 1.0.1</b><span class="plat">Android</span><span class="desc">开源音乐播放器</span><a class="go" href="https://t.me/qingchen150/118" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://musicfree.catcat.work/download.html" target="_blank" rel="noopener">官网下载</a></span></article>
 <article class="card" data-cat="工具" data-search="beautyplus 7.51.1 android 修图/美颜 工具"><span class="tile" style="background:linear-gradient(145deg,#8a9a5b,#5f7038)">工</span><span class="card-body"><b>BeautyPlus 7.51.1</b><span class="plat">Android</span><span class="desc">修图/美颜</span><a class="go" href="https://t.me/qingchen150/86" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="video cutter 1.2.28 android 视频裁剪 工具"><span class="tile" style="background:linear-gradient(145deg,#9a7fc4,#6a4fa3)">工</span><span class="card-body"><b>Video Cutter 1.2.28</b><span class="plat">Android</span><span class="desc">视频裁剪</span><a class="go" href="https://t.me/qingchen150/87" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="AI" data-search="eta 4.0.0 android deepseek破甲 AI"><span class="tile" style="background:linear-gradient(145deg,#e07856,#c94f38)">A</span><span class="card-body"><b>Eta 4.0.0</b><span class="plat">Android</span><span class="desc">DeepSeek破甲</span><a class="go" href="https://t.me/qingchen150" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
@@ -262,7 +275,7 @@
 <article class="card" data-cat="AI" data-search="clipy windows / macos ai录屏工具 ai"><span class="tile" style="background:linear-gradient(145deg,#6b8fc7,#3f63a3)">A</span><span class="card-body"><b>Clipy</b><span class="plat">Windows / macOS</span><span class="desc">AI录屏工具</span><a class="go" href="https://t.me/qingchen150/16" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="AI" data-search="大师ppt skill 浏览器 / ai agent ai生成演示文稿，导出可编辑pptx/pdf ai"><span class="tile" style="background:linear-gradient(145deg,#e0786e,#c2504a)">A</span><span class="card-body"><b>大师PPT Skill</b><span class="plat">浏览器 / AI Agent</span><span class="desc">AI生成演示文稿，导出可编辑PPTX/PDF</span><a class="go" href="https://t.me/qingchen150/17" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="AI" data-search="vane gpt image skills  7套ai生图工作流 ai"><span class="tile" style="background:linear-gradient(145deg,#c9a24d,#a67c2e)">A</span><span class="card-body"><b>Vane GPT Image Skills</b><span class="desc">7套AI生图工作流</span><a class="go" href="https://t.me/qingchen150/18" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="AI" data-search="langbot  开源ai聊天机器人/智能体平台 ai"><span class="tile" style="background:linear-gradient(145deg,#5f7f8a,#3d5a66)">A</span><span class="card-body"><b>LangBot</b><span class="desc">开源AI聊天机器人/智能体平台</span><a class="go" href="https://t.me/qingchen150/19" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
+<article class="card" data-cat="AI" data-search="langbot  开源ai聊天机器人/智能体平台 ai"><span class="tile" style="background:linear-gradient(145deg,#5f7f8a,#3d5a66)">A</span><span class="card-body"><b>LangBot</b><span class="desc">开源AI聊天机器人/智能体平台</span><a class="go" href="https://t.me/qingchen150/19" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">官网下载</a></span></article>
 <article class="card" data-cat="AI" data-search="siftq  免费h3视频生成工具，上传一张图生成2k视频 ai"><span class="tile" style="background:linear-gradient(145deg,#5f7f8a,#3d5a66)">A</span><span class="card-body"><b>SiftQ</b><span class="desc">免费H3视频生成工具，上传一张图生成2K视频</span><a class="go" href="https://t.me/qingchen150" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="AI" data-search="open claude ui 项目 / 前端 复刻claude桌面端设计系统的开源ui组件库 AI"><span class="tile" style="background:linear-gradient(145deg,#d97b9c,#b34a72)">A</span><span class="card-body"><b>Open Claude UI</b><span class="plat">项目 / 前端</span><span class="desc">复刻Claude桌面端设计系统的开源UI组件库</span><a class="go" href="https://t.me/qingchen150/103" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="AI" data-search="nano banana 3  通过gemini图片生成 ai"><span class="tile" style="background:linear-gradient(145deg,#9a7fc4,#6a4fa3)">A</span><span class="card-body"><b>Nano Banana 3</b><span class="desc">通过Gemini图片生成</span><a class="go" href="https://t.me/qingchen150/104" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
@@ -276,8 +289,8 @@
 <article class="card" data-cat="游戏" data-search="emu666在线模拟器 网站  游戏"><span class="tile" style="background:linear-gradient(145deg,#6b8fc7,#3f63a3)">游</span><span class="card-body"><b>EMU666在线模拟器</b><span class="plat">网站</span><a class="go" href="https://t.me/qingchen150/123" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="游戏" data-search="chess国际象棋 网站  游戏"><span class="tile" style="background:linear-gradient(145deg,#8a9a5b,#5f7038)">游</span><span class="card-body"><b>Chess国际象棋</b><span class="plat">网站</span><a class="go" href="https://t.me/qingchen150/124" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="游戏" data-search="ad boy ios模拟器  游戏"><span class="tile" style="background:linear-gradient(145deg,#5ba8a0,#2f7d78)">游</span><span class="card-body"><b>AD Boy</b><span class="plat">iOS模拟器</span><a class="go" href="https://t.me/qingchen150/125" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="游戏" data-search="delta ios模拟器  游戏"><span class="tile" style="background:linear-gradient(145deg,#7d9b76,#55794f)">游</span><span class="card-body"><b>Delta</b><span class="plat">iOS模拟器</span><a class="go" href="https://t.me/qingchen150/126" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="游戏" data-search="openemu macos模拟器  游戏"><span class="tile" style="background:linear-gradient(145deg,#6b8fc7,#3f63a3)">游</span><span class="card-body"><b>OpenEmu</b><span class="plat">macOS模拟器</span><a class="go" href="https://t.me/qingchen150/127" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
+<article class="card" data-cat="游戏" data-search="delta ios模拟器  游戏"><span class="tile" style="background:linear-gradient(145deg,#7d9b76,#55794f)">游</span><span class="card-body"><b>Delta</b><span class="plat">iOS模拟器</span><a class="go" href="https://t.me/qingchen150/126" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://apps.apple.com/gb/app/delta-game-emulator/id1048524688" target="_blank" rel="noopener">官网下载</a></span></article>
+<article class="card" data-cat="游戏" data-search="openemu macos模拟器  游戏"><span class="tile" style="background:linear-gradient(145deg,#6b8fc7,#3f63a3)">游</span><span class="card-body"><b>OpenEmu</b><span class="plat">macOS模拟器</span><a class="go" href="https://t.me/qingchen150/127" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://openemu.org/" target="_blank" rel="noopener">官网下载</a></span></article>
 <article class="card" data-cat="游戏" data-search="paper, please ios  游戏"><span class="tile" style="background:linear-gradient(145deg,#6b8fc7,#3f63a3)">游</span><span class="card-body"><b>Paper, Please</b><span class="plat">iOS</span><a class="go" href="https://t.me/qingchen150" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="多邻国 国际版 6.108.3 android 语言学习，解锁svip 游戏"><span class="tile" style="background:linear-gradient(145deg,#5f7f8a,#3d5a66)">工</span><span class="card-body"><b>多邻国 国际版 6.108.3</b><span class="plat">Android</span><span class="desc">语言学习，解锁SVIP</span><a class="go" href="https://t.me/qingchen150/9" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="游戏" data-search="异尘：达米拉之剑 v1.4.15 安卓手游 内置汉化 游戏"><span class="tile" style="background:linear-gradient(145deg,#a06b9e,#7a4a78)">游</span><span class="card-body"><b>异尘：达米拉之剑 v1.4.15</b><span class="plat">安卓手游</span><span class="desc">内置汉化</span><a class="go" href="https://t.me/qingchen150" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
@@ -322,7 +335,7 @@
 <article class="card" data-cat="工具" data-search="知识公社 knowledge commons app / 网站 开源，互联网知识汇总，覆盖竞赛真题、升学考试、公务员等 工具"><span class="tile" style="background:linear-gradient(145deg,#a06b9e,#7a4a78)">工</span><span class="card-body"><b>知识公社 Knowledge Commons</b><span class="plat">App / 网站</span><span class="desc">开源，互联网知识汇总，覆盖竞赛真题、升学考试、公务员等</span><a class="go" href="https://t.me/qingchen150/96" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="链小知 网站 区块链资讯网站 工具"><span class="tile" style="background:linear-gradient(145deg,#b08d57,#8a6a3c)">工</span><span class="card-body"><b>链小知</b><span class="plat">网站</span><span class="desc">区块链资讯网站</span><a class="go" href="https://t.me/qingchen150/97" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
 <article class="card" data-cat="工具" data-search="诀语 网站 数字信笺与保底留言服务 工具"><span class="tile" style="background:linear-gradient(145deg,#c9a24d,#a67c2e)">工</span><span class="card-body"><b>诀语</b><span class="plat">网站</span><span class="desc">数字信笺与保底留言服务</span><a class="go" href="https://t.me/qingchen150/98" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article>
-<article class="card" data-cat="工具" data-search="krita 5.3.4.1 windows / macos / linux 数字绘画 网站"><span class="tile" style="background:linear-gradient(145deg,#e8a04c,#d97b2b)">工</span><span class="card-body"><b>Krita 5.3.4.1</b><span class="plat">Windows / macOS / Linux</span><span class="desc">数字绘画</span><a class="go" href="https://t.me/qingchen150/99" target="_blank" rel="noopener">去下载 &rsaquo;</a></span></article></div>
+<article class="card" data-cat="工具" data-search="krita 5.3.4.1 windows / macos / linux 数字绘画 网站"><span class="tile" style="background:linear-gradient(145deg,#e8a04c,#d97b2b)">工</span><span class="card-body"><b>Krita 5.3.4.1</b><span class="plat">Windows / macOS / Linux</span><span class="desc">数字绘画</span><a class="go" href="https://t.me/qingchen150/99" target="_blank" rel="noopener">去下载 &rsaquo;</a> <a class="official" href="https://krita.org/en/download" target="_blank" rel="noopener">官网下载</a></span></article></div>
   <div class="empty" id="empty">没找到这个软件。换个词再搜，或者看看上面的分类。</div>
 
   <section class="channels">
@@ -334,6 +347,21 @@
   </section>
 
   
+
+  <div id="helpModal" role="dialog" aria-modal="true" aria-label="下载教程"><div class="helpbox">
+    <h2>不会用电报？这样下载</h2>
+    <p><b>办法一：不用电报（最简单）</b><br>有些软件卡片上有「官网下载」按钮，点它直接在浏览器里下，不用电报、不用梯子。</p>
+    <p><b>办法二：用电报下载</b></p>
+    <ol>
+      <li>先装好 Telegram（电报），用手机号注册登录。</li>
+      <li>打开你的梯子/VPN，再回到这个工具箱。</li>
+      <li>找到想下的软件，点绿色「去下载」。</li>
+      <li>会打开清晨工具箱频道里那条帖子，点帖子里的文件，开始下载。</li>
+      <li>下完点文件安装；手机提示「允许安装未知应用」时，点允许。</li>
+    </ol>
+    <p>提醒：只从本页按钮和清晨工具箱频道下载，别点陌生链接；安装时看清软件名字对不对。</p>
+    <button id="helpClose" type="button">知道了</button>
+  </div></div>
 </main>
 
 <script>
@@ -428,6 +456,10 @@ apply();
   document.getElementById('navApps').addEventListener('click',function(){ document.getElementById('grid').scrollIntoView({behavior:'smooth'}); });
   document.getElementById('navMine').addEventListener('click',function(){ document.getElementById('tipBtn').click(); });
 })();
+</script>
+
+<script>
+(function(){var m=document.getElementById('helpModal');var b=document.getElementById('helpBtn');var c=document.getElementById('helpClose');if(b)b.onclick=function(){m.classList.add('show')};if(c)c.onclick=function(){m.classList.remove('show')};if(m)m.onclick=function(e){if(e.target===m)m.classList.remove('show')};})();
 </script>
 </body>
 </html>
