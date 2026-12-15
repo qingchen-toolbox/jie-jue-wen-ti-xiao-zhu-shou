@@ -4,7 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0b6e63" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="清晨工具箱" />
+<link rel="apple-touch-icon" href="icon.svg" />
 <title>清晨工具箱</title>
 <style>
   :root{
@@ -112,6 +118,7 @@
   <div class="hotline">📥 我的下载频道：<a href="https://t.me/qingchen150" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">清晨工具箱 t.me/qingchen150</a>，软件安装包会发到这个频道里，进频道就能下载。</div>
   <div style="text-align:center;margin:12px 0 0;">
     <button id="tipBtn" type="button" style="background:#e2574c;color:#fff;border:0;border-radius:999px;padding:7px 20px;font-size:14px;cursor:pointer;">打赏支持</button>
+    <button id="installBtn" type="button" style="background:#0b6e63;color:#fff;border:0;border-radius:999px;padding:7px 20px;font-size:14px;cursor:pointer;margin-left:8px;">装到桌面</button>
   </div>
 
   <div class="searchbox">
@@ -364,6 +371,20 @@ apply();
   document.getElementById('tipBtn').addEventListener('click',function(){m.style.display='flex';});
   document.getElementById('tipClose').addEventListener('click',function(){m.style.display='none';});
   m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
+})();
+</script>
+<script>
+(function(){
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  }
+  var deferred = null;
+  var btn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred = e; });
+  if (btn) btn.addEventListener("click", function(){
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; }); }
+    else { alert("点浏览器右上角菜单，选「添加到主屏幕」或「安装应用」，就能把清晨工具箱装到桌面。"); }
+  });
 })();
 </script>
 </body>
