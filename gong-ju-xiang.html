@@ -121,6 +121,13 @@
   .bottomnav .ic{display:block;font-size:22px;line-height:1.25}
   .bottomnav .on{color:var(--accent)}
   main{padding-bottom:110px}
+
+  .go{display:inline-block;margin-top:10px;background:var(--accent);color:var(--accent-ink)!important;font-weight:800;font-size:16.5px;text-decoration:none;padding:8px 22px;border-radius:999px}
+  .card{align-items:stretch}
+  .card-body{display:flex;flex-direction:column;flex:1}
+  .card .desc{flex:1}
+  .card .go{align-self:flex-start}
+  .searchbox{position:sticky;top:8px;z-index:40;background:var(--bg);padding:6px 0}
 </style>
 </head>
 <body>
@@ -132,7 +139,7 @@
   <p class="hotline">★ 追剧最常用：点下方高亮的「影视」，只看追剧软件。</p>
   <div class="hotline">📥 我的下载频道：<a href="https://t.me/qingchen150" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">清晨工具箱 t.me/qingchen150</a>，软件安装包会发到这个频道里，进频道就能下载。</div>
   <div style="text-align:center;margin:12px 0 0;">
-    <button id="tipBtn" type="button" style="background:#e2574c;color:#fff;border:0;border-radius:999px;padding:7px 20px;font-size:14px;cursor:pointer;">打赏支持</button>
+    <button id="tipBtn" type="button" style="background:#e2574c;color:#fff;border:0;border-radius:999px;padding:10px 26px;font-size:16px;font-weight:800;cursor:pointer;">打赏支持</button>
     <button id="installBtn" type="button" style="background:#0b6e63;color:#fff;border:0;border-radius:999px;padding:7px 20px;font-size:14px;cursor:pointer;margin-left:8px;">装到桌面</button>
   </div>
 
@@ -140,7 +147,7 @@
     <input id="q" type="search" placeholder="搜软件名字，比如：看球、下载、VPN" aria-label="搜索软件" />
     <button class="btn" id="clearBtn" type="button">清空</button>
   </div>
-  <nav class="catgrid" aria-label="分类入口"><button type="button" class="catbtn" data-cat="影视"><i style="background:#5f7f8a">影</i>影视</button><button type="button" class="catbtn" data-cat="动漫"><i style="background:#9a7fc4">漫</i>动漫</button><button type="button" class="catbtn" data-cat="电视TV"><i style="background:#c9a24d">视</i>电视TV</button><button type="button" class="catbtn" data-cat="畅听音频"><i style="background:#e0786e">听</i>畅听音频</button><button type="button" class="catbtn" data-cat="工具"><i style="background:#b08d57">工</i>工具</button><button type="button" class="catbtn" data-cat="AI"><i style="background:#6b8fc7">A</i>AI</button><button type="button" class="catbtn" data-cat="游戏"><i style="background:#7d9b76">游</i>游戏</button><button type="button" class="catbtn" data-cat="全部"><i style="background:#0b6e63">全</i>全部</button></nav>
+  <nav class="catgrid" aria-label="分类入口"><button type="button" class="catbtn" data-cat="影视"><i style="background:#5f7f8a">影</i>影视<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">17 个</small></button><button type="button" class="catbtn" data-cat="动漫"><i style="background:#9a7fc4">漫</i>动漫<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">10 个</small></button><button type="button" class="catbtn" data-cat="电视TV"><i style="background:#c9a24d">视</i>电视TV<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">6 个</small></button><button type="button" class="catbtn" data-cat="畅听音频"><i style="background:#e0786e">听</i>畅听音频<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">11 个</small></button><button type="button" class="catbtn" data-cat="工具"><i style="background:#b08d57">工</i>工具<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">52 个</small></button><button type="button" class="catbtn" data-cat="AI"><i style="background:#6b8fc7">A</i>AI<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">12 个</small></button><button type="button" class="catbtn" data-cat="游戏"><i style="background:#7d9b76">游</i>游戏<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">46 个</small></button><button type="button" class="catbtn" data-cat="全部"><i style="background:#0b6e63">全</i>全部<small style="display:block;color:var(--muted);font-size:13px;font-weight:600">154 个</small></button></nav>
   <div class="chips" id="chips"><button type="button" class="chip" data-cat="全部" aria-pressed="true">全部</button><button type="button" class="chip hot" data-cat="影视" aria-pressed="false">★ 影视</button><button type="button" class="chip" data-cat="动漫" aria-pressed="false">动漫</button><button type="button" class="chip" data-cat="电视TV" aria-pressed="false">电视TV</button><button type="button" class="chip" data-cat="畅听音频" aria-pressed="false">畅听音频</button><button type="button" class="chip" data-cat="工具" aria-pressed="false">工具</button><button type="button" class="chip" data-cat="AI" aria-pressed="false">AI</button><button type="button" class="chip" data-cat="游戏" aria-pressed="false">游戏</button></div>
   <p class="count" id="count"></p>
 
