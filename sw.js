@@ -1,4 +1,4 @@
-const CACHE = "qingchen-toolbox-v5";
+const CACHE = "qingchen-toolbox-v6";
 const ASSETS = ["gong-ju-xiang.html", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
