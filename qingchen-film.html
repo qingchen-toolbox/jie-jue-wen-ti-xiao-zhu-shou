@@ -52,7 +52,7 @@ a{color:#15803d}
 <header><img src="icon-192.png" alt="清晨"><div><h1>清晨影视</h1><p>合法免费 · 公有领域与 CC 开放电影 · 能搜能播</p></div></header>
 <div class="wrap">
 <div class="notice">第一版说明：片源只用合法来源（Internet Archive 公有领域电影、CC 开放电影），逐片核到真实文件才播放；没有合法源的只显示资料并标记“暂时无法播放”，不虚构清晰度与字幕。账号云同步、评论、4K 全片库还没上线。收藏、历史、弹幕先存在本机。</div>
-<section class="hero"><h2>全球影视 · 合法免费</h2><p>电视剧、动漫、电影、综艺、纪录片都做，重点全球覆盖：合法片源库实时搜索 + 动漫资料库，逐片核文件，搜不到新剧时有正规免费平台入口。</p></section>
+<section class="hero"><h2>追剧 · 全球影视合法免费</h2><p>重点追剧：选集播放、加入追剧、接着上次看。电视剧、动漫、电影、综艺、纪录片都有，全球合法片源库实时搜索，搜不到新剧时有正规免费平台入口。</p></section>
 <h2>正规免费平台入口</h2>
 <div class="official">
 <a href="https://www.yangshipin.cn/" target="_blank" rel="noopener">央视频<span>央视剧集、直播，免费看</span></a>
@@ -67,6 +67,8 @@ a{color:#15803d}
 <div class="pinfo"><h3 id="pTitle"></h3><p id="pMeta"></p><p id="pStatus"></p></div>
 <div class="controls">
 <button id="favBtn">收藏</button>
+<button id="followBtn">加入追剧</button>
+<select id="epSel" aria-label="选集" style="display:none"></select>
 <button id="pipBtn">画中画</button>
 <select id="speed" aria-label="倍速"><option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select>
 <select id="subSel" aria-label="字幕"><option value="-1">字幕：关</option></select>
@@ -79,6 +81,7 @@ a{color:#15803d}
 <h2 id="listTitle">精选合法可播</h2>
 <div id="list" class="grid"></div>
 <div id="empty" class="empty" style="display:none"></div>
+<h2>我的追剧（接着看）</h2><div id="following" class="grid"></div>
 <h2>我的收藏</h2><div id="favs" class="grid"></div>
 <h2>观看历史</h2><div id="history" class="grid"></div>
 <footer>资料与播放源：Internet Archive（公有领域/CC，逐片许可以原站为准）、AniList（动漫资料，无播放源时标记暂时无法播放）。TMDB 需密钥且商用需授权，本版未接入。清晨工具箱：<a href="gong-ju-xiang.html">打开工具箱</a></footer>
@@ -110,7 +113,7 @@ const CAT_QUERY={
 "综艺":"collection:prelinger AND mediatype:movies AND (variety OR show)",
 "纪录片":"collection:prelinger AND mediatype:movies"
 };
-let curCat="全部",current=null,dmOn=true,dmFired=new Set();
+let curCat="全部",current=null,dmOn=true,dmFired=new Set(),episodes=[],curEp=0;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function poster(id){return "https://archive.org/services/img/"+encodeURIComponent(id)}
@@ -126,6 +129,9 @@ function render(el,items,emptyText){
  if(!items.length&&el.id!=="list")el.innerHTML='<div class="empty">'+esc(emptyText||"暂无")+"</div>";
 }
 function renderMine(){
+ const fol=store.get("qc_follow",[]);
+ const prog=store.get("qc_progress",{});
+ render($("following"),fol.map(i=>({...i,note:(i.note||"")+(prog[i.id]?" · 上次看到 "+Math.floor(prog[i.id]/60)+"分"+Math.floor(prog[i.id]%60)+"秒，点开接着看":" · 点开选集追剧")})),"还没有追剧，打开电视剧点“加入追剧”");
  render($("favs"),store.get("qc_favs",[]),"还没有收藏，播放时点“收藏”");
  render($("history"),store.get("qc_history",[]),"还没有观看历史");
 }
@@ -175,27 +181,38 @@ function pickFile(files){
   const size=+f.size||0;if(size>20e6&&size<900e6)s+=2;if(size>=900e6)s-=2;return s};
  return vids.sort((a,b)=>score(b)-score(a))[0];
 }
+function playFile(item,file){
+ const v=$("video");
+ v.src="https://archive.org/download/"+encodeURIComponent(item.id)+"/"+file.name.split("/").map(encodeURIComponent).join("/");
+}
 async function openItem(item){
  current=item;dmFired=new Set();
  $("playerBox").style.display="block";$("playerBox").scrollIntoView({behavior:"smooth"});
  $("pTitle").textContent=item.title;$("pMeta").textContent=[item.orig,item.year,item.cat,item.note].filter(Boolean).join(" · ");
  const v=$("video");v.pause();v.removeAttribute("src");v.querySelectorAll("track").forEach(t=>t.remove());v.load();
  $("subSel").innerHTML='<option value="-1">字幕：关</option>';
- updateFavBtn();
+ updateFavBtn();updateFollowBtn();
  if(!item.id||item.playable===false){$("pStatus").textContent="暂时无法播放：只有资料，还没有接入合法播放源。";return}
  $("pStatus").textContent="正在核合法播放文件…";
  try{
   const r=await fetch("https://archive.org/metadata/"+encodeURIComponent(item.id));
   if(!r.ok)throw new Error("metadata "+r.status);
-  const j=await r.json();const file=pickFile(j.files);
+  const j=await r.json();
+  episodes=(j.files||[]).filter(f=>/\.mp4$/i.test(f.name||"")&&!/512kb/i.test(f.name||"")).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(!episodes.length)episodes=(j.files||[]).filter(f=>/\.mp4$/i.test(f.name||""));
+  const file=episodes.length>1?episodes[0]:pickFile(j.files);
   if(!file){$("pStatus").textContent="暂时无法播放：该片在片源库没有可直接播放的文件。原站：archive.org/details/"+item.id;return}
-  v.src="https://archive.org/download/"+encodeURIComponent(item.id)+"/"+file.name.split("/").map(encodeURIComponent).join("/");
+  curEp=Math.max(0,episodes.indexOf(file));
+  const epSel=$("epSel");epSel.innerHTML="";
+  if(episodes.length>1){epSel.style.display="";episodes.forEach((f,i)=>{const o=document.createElement("option");o.value=i;o.textContent="第"+(i+1)+"集";epSel.appendChild(o)});epSel.value=curEp}
+  else epSel.style.display="none";
+  playFile(item,file);
   const subs=(j.files||[]).filter(f=>/\.vtt$/i.test(f.name||""));
   subs.forEach((s,i)=>{const t=document.createElement("track");t.kind="subtitles";t.label="字幕"+(i+1);t.srclang="und";
    t.src="https://archive.org/download/"+encodeURIComponent(item.id)+"/"+s.name.split("/").map(encodeURIComponent).join("/");
    v.appendChild(t);const o=document.createElement("option");o.value=i;o.textContent="字幕："+s.name;$("subSel").appendChild(o)});
   const mb=file.size?Math.round(file.size/1048576)+"MB":"";
-  $("pStatus").textContent="合法源：Internet Archive · 文件 "+file.name+(mb?" · "+mb:"")+(subs.length?" · 自带字幕轨 "+subs.length+" 条，可在上方切换":" · 该片暂无字幕轨，可上传本地字幕");
+  $("pStatus").textContent="合法源：Internet Archive"+(episodes.length>1?" · 共 "+episodes.length+" 集，正在播第 "+(curEp+1)+" 集，可上方选集":"")+" · 文件 "+file.name+(mb?" · "+mb:"")+(subs.length?" · 自带字幕轨 "+subs.length+" 条，可在上方切换":" · 该片暂无字幕轨，可上传本地字幕");
   const prog=store.get("qc_progress",{})[item.id];
   v.onloadedmetadata=()=>{if(prog&&prog>10&&prog<v.duration-10)v.currentTime=prog};
   v.play().catch(()=>{});
@@ -209,6 +226,10 @@ function updateFavBtn(){
  const favs=store.get("qc_favs",[]);const on=current&&favs.some(i=>i.id===current.id&&current.id);
  $("favBtn").textContent=on?"已收藏（点取消）":"收藏";
 }
+$("epSel").onchange=e=>{curEp=+e.target.value;const f=episodes[curEp];if(!f||!current)return;playFile(current,f);$("video").play().catch(()=>{});$("pStatus").textContent="正在播第 "+(curEp+1)+" 集 / 共 "+episodes.length+" 集 · "+f.name;pushHistory(current)};
+$("video").addEventListener("ended",()=>{if(episodes.length>1&&curEp<episodes.length-1){curEp++;$("epSel").value=curEp;$("epSel").dispatchEvent(new Event("change"))}});
+function updateFollowBtn(){const fol=store.get("qc_follow",[]);const on=current&&current.id&&fol.some(i=>i.id===current.id);$("followBtn").textContent=on?"已追剧（点取消）":"加入追剧"}
+$("followBtn").onclick=()=>{if(!current||!current.id)return;let f=store.get("qc_follow",[]);f=f.some(i=>i.id===current.id)?f.filter(i=>i.id!==current.id):[current].concat(f);store.set("qc_follow",f.slice(0,60));updateFollowBtn();renderMine()};
 $("favBtn").onclick=()=>{if(!current||!current.id)return;let f=store.get("qc_favs",[]);
  f=f.some(i=>i.id===current.id)?f.filter(i=>i.id!==current.id):[current].concat(f);
  store.set("qc_favs",f.slice(0,60));updateFavBtn();renderMine()};
