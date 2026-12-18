@@ -41,6 +41,7 @@ video{width:100%;max-height:62vh;display:block;background:#000}
 .controls button,.controls select,.controls label{background:#1e2b21;color:#e8f0e8;border:1px solid #3c5543;border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .dmrow{display:flex;gap:8px;padding:0 14px 14px}.dmrow input{flex:1;min-width:0;padding:11px;border-radius:8px;border:1px solid #3c5543;font-size:15px}
 .dmrow select{border-radius:8px;padding:0 8px}
+.hero{background:#14532d;color:#fff;border-radius:10px;padding:18px;margin-top:14px}.hero h2{margin:0 0 6px;font-size:20px}.hero p{margin:0;font-size:14px;line-height:1.6;opacity:.92}.official{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.official a{background:#fff;border:1px solid #d7e0d7;border-radius:8px;padding:14px;text-decoration:none;color:#14532d;font-weight:600}.official a span{display:block;font-weight:400;color:#5b6b5f;font-size:12px;margin-top:4px;line-height:1.5}.rowhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rowhead span{font-size:12px;color:#5b6b5f}
 .empty{background:#fff;border:1px dashed #b9c6b9;border-radius:8px;padding:18px;text-align:center;color:#5b6b5f;font-size:14px;line-height:1.7}
 footer{color:#5b6b5f;font-size:13px;line-height:1.7;padding:22px 4px 34px}
 a{color:#15803d}
@@ -51,6 +52,14 @@ a{color:#15803d}
 <header><img src="icon-192.png" alt="清晨"><div><h1>清晨影视</h1><p>合法免费 · 公有领域与 CC 开放电影 · 能搜能播</p></div></header>
 <div class="wrap">
 <div class="notice">第一版说明：片源只用合法来源（Internet Archive 公有领域电影、CC 开放电影），逐片核到真实文件才播放；没有合法源的只显示资料并标记“暂时无法播放”，不虚构清晰度与字幕。账号云同步、评论、4K 全片库还没上线。收藏、历史、弹幕先存在本机。</div>
+<section class="hero"><h2>全球影视 · 合法免费</h2><p>电视剧、动漫、电影、综艺、纪录片都做，重点全球覆盖：合法片源库实时搜索 + 动漫资料库，逐片核文件，搜不到新剧时有正规免费平台入口。</p></section>
+<h2>正规免费平台入口</h2>
+<div class="official">
+<a href="https://www.yangshipin.cn/" target="_blank" rel="noopener">央视频<span>央视剧集、直播，免费看</span></a>
+<a href="https://www.ixigua.com/" target="_blank" rel="noopener">西瓜视频<span>影视解说与免费长视频</span></a>
+<a href="https://www.bilibili.com/" target="_blank" rel="noopener">哔哩哔哩<span>动漫、影视、免费专区</span></a>
+<a href="https://www.hongguoduanju.com/" target="_blank" rel="noopener">红果短剧<span>免费短剧</span></a>
+</div>
 <div class="search"><input id="q" type="search" placeholder="搜片名，如：诺斯费拉图 / Charade / 动画" aria-label="搜索影视"><button id="searchBtn">搜索</button></div>
 <nav class="tabs" id="tabs"></nav>
 <section id="playerBox">
@@ -66,6 +75,7 @@ a{color:#15803d}
 </div>
 <div class="dmrow"><select id="dmColor" aria-label="弹幕颜色"><option value="#ffffff">白色</option><option value="#ffe066">黄色</option><option value="#7bf1a8">绿色</option><option value="#ff9fb2">粉色</option></select><input id="dmText" maxlength="60" placeholder="发一条弹幕（存在本机）"><button id="dmSend">发送</button></div>
 </section>
+<div id="catRows"></div>
 <h2 id="listTitle">精选合法可播</h2>
 <div id="list" class="grid"></div>
 <div id="empty" class="empty" style="display:none"></div>
@@ -76,7 +86,7 @@ a{color:#15803d}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const CATS=["全部","电影","电视剧","动漫","综艺","纪录片"];
+const CATS=["全部","电视剧","动漫","电影","综艺","纪录片"];
 const CURATED=[
 {id:"HisGirlFriday-1940",title:"女友礼拜五",orig:"His Girl Friday",year:1940,cat:"电影",note:"经典喜剧，公有领域"},
 {id:"fw-murnaus-nosferatu-1922",title:"诺斯费拉图",orig:"Nosferatu",year:1922,cat:"电影",note:"黑白经典恐怖片，公有领域"},
@@ -84,7 +94,14 @@ const CURATED=[
 {id:"sintel-2010",title:"Sintel 寻龙少女",orig:"Sintel",year:2010,cat:"动漫",note:"Blender 开放电影，CC 授权"},
 {id:"steamboat-willie-1928-tmdbid-53565",title:"汽船威利",orig:"Steamboat Willie",year:1928,cat:"动漫",note:"早期动画，公有领域"},
 {id:"elephants-dream-orange-open-movie-project-studio-free-download-borrow-and-streaming-internet-archive",title:"大象之梦",orig:"Elephants Dream",year:2006,cat:"动漫",note:"第一部开放电影，CC 授权"},
-{id:"alpine-for-you-1951",title:"大力水手：阿尔卑斯之旅",orig:"Popeye: Alpine For You",year:1951,cat:"动漫",note:"经典卡通，公有领域"}
+{id:"alpine-for-you-1951",title:"大力水手：阿尔卑斯之旅",orig:"Popeye: Alpine For You",year:1951,cat:"动漫",note:"经典卡通，公有领域"},
+{id:"Night.Of.The.Living.Dead_1080p",title:"活死人之夜",orig:"Night of the Living Dead",year:1968,cat:"电影",note:"经典恐怖片，公有领域"},
+{id:"The_General_Buster_Keaton",title:"将军号",orig:"The General",year:1926,cat:"电影",note:"巴斯特·基顿经典喜剧，公有领域"},
+{id:"sherlockjr1924_201909",title:"福尔摩斯二世",orig:"Sherlock Jr.",year:1924,cat:"电影",note:"基顿经典喜剧，公有领域"},
+{id:"BigBuckBunny_124",title:"大兔子邦尼",orig:"Big Buck Bunny",year:2008,cat:"动漫",note:"Blender 开放电影，CC 授权"},
+{id:"Tears-of-Steel",title:"钢铁之泪",orig:"Tears of Steel",year:2012,cat:"电影",note:"Blender 开放电影，CC 授权"},
+{id:"Bonanza_pd",title:"牧野风云（公有领域集）",orig:"Bonanza",year:1959,cat:"电视剧",note:"经典西部剧，公有领域集"},
+{id:"theloneranger_201705",title:"独行侠",orig:"The Lone Ranger",year:1949,cat:"电视剧",note:"经典西部电视剧，公有领域"}
 ];
 const CAT_QUERY={
 "电影":"collection:feature_films",
@@ -141,7 +158,7 @@ async function doSearch(){
  try{anime=await anilistSearch(q);}catch(e){}
  const seen=new Set(local.map(i=>i.id));
  const all=local.concat(remote.filter(i=>!seen.has(i.id)),anime);
- render($("list"),all,"没搜到合法可播的。换个片名试试，或看精选。");
+ render($("list"),all,"");if(!all.length)$("empty").innerHTML="没搜到合法可播的。新剧版权在正规平台，去免费入口找：<br><a href=\"https://www.yangshipin.cn/\" target=\"_blank\" rel=\"noopener\">央视频</a> · <a href=\"https://www.ixigua.com/\" target=\"_blank\" rel=\"noopener\">西瓜视频</a> · <a href=\"https://www.bilibili.com/\" target=\"_blank\" rel=\"noopener\">哔哩哔哩</a> · <a href=\"https://www.hongguoduanju.com/\" target=\"_blank\" rel=\"noopener\">红果短剧</a>";
 }
 async function anilistSearch(q){
  const query="query($s:String){Page(perPage:8){media(search:$s,type:ANIME,isAdult:false){id title{romaji native} seasonYear coverImage{large}}}}";
@@ -228,7 +245,19 @@ $("video").addEventListener("error",()=>{if($("video").src)$("pStatus").textCont
 CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>loadCat(c);$("tabs").appendChild(b)});
 $("searchBtn").onclick=doSearch;
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
-loadCat("全部");renderMine();
+
+function renderCatRows(){
+ const box=$("catRows");box.innerHTML="";
+ ["电视剧","动漫","电影"].forEach(cat=>{
+  const items=CURATED.filter(i=>i.cat===cat);
+  const head=document.createElement("div");head.className="rowhead";
+  head.innerHTML="<h2>"+cat+"</h2><span>精选 "+items.length+" 部 · 点分类看更多合法源</span>";
+  const grid=document.createElement("div");grid.className="grid";
+  items.forEach(i=>grid.appendChild(card(i)));
+  box.appendChild(head);box.appendChild(grid);
+ });
+}
+loadCat("全部");renderMine();renderCatRows();
 </script>
 </body>
 </html>
