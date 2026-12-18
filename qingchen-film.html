@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清晨影视 — 合法免费追剧</title>
+<meta name="description" content="清晨影视：公有领域与CC开放电影合法免费观看，影视资料搜索、字幕切换、弹幕、收藏。">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f4;color:#1c2420}
+header{background:#14532d;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+header h1{font-size:20px;margin:0}header p{margin:2px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+.notice{background:#fff;border:1px solid #d7e0d7;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.6}
+.search{display:flex;gap:8px;margin:14px 0}
+.search input{flex:1;padding:12px;border:1px solid #b9c6b9;border-radius:8px;font-size:16px;min-width:0}
+button{background:#15803d;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:15px;cursor:pointer;min-height:44px}
+button.ghost{background:#fff;color:#14532d;border:1px solid #15803d}
+button:disabled{opacity:.55}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tabs button{background:#fff;color:#14532d;border:1px solid #b9c6b9;white-space:nowrap;padding:9px 16px}
+.tabs button.on{background:#14532d;color:#fff;border-color:#14532d}
+h2{font-size:17px;margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #d7e0d7;border-radius:8px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;width:100%}
+.card .poster{height:190px;background:#22392a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:15px;line-height:1.5;position:relative}
+.card .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .meta{padding:9px 10px}.card .t{font-size:15px;font-weight:600;line-height:1.4;min-height:42px}
+.card .s{font-size:12px;color:#5b6b5f;margin-top:4px;line-height:1.5}
+.badge{display:inline-block;background:#e7f2e7;color:#14532d;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:4px}
+.badge.warn{background:#fdf0e2;color:#8a5a12}
+#playerBox{display:none;background:#101613;border-radius:10px;overflow:hidden;margin-top:14px}
+.stage{position:relative;background:#000}
+video{width:100%;max-height:62vh;display:block;background:#000}
+#danmaku{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dm{position:absolute;white-space:nowrap;font-size:18px;text-shadow:1px 1px 2px #000;animation:fly 8s linear forwards}
+@keyframes fly{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
+.pinfo{color:#e8f0e8;padding:12px 14px}.pinfo h3{margin:0 0 6px;font-size:18px}.pinfo p{margin:4px 0;font-size:13px;line-height:1.6;color:#c4d2c4}
+.controls{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+.controls button,.controls select,.controls label{background:#1e2b21;color:#e8f0e8;border:1px solid #3c5543;border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.dmrow{display:flex;gap:8px;padding:0 14px 14px}.dmrow input{flex:1;min-width:0;padding:11px;border-radius:8px;border:1px solid #3c5543;font-size:15px}
+.dmrow select{border-radius:8px;padding:0 8px}
+.empty{background:#fff;border:1px dashed #b9c6b9;border-radius:8px;padding:18px;text-align:center;color:#5b6b5f;font-size:14px;line-height:1.7}
+footer{color:#5b6b5f;font-size:13px;line-height:1.7;padding:22px 4px 34px}
+a{color:#15803d}
+@media(max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.card .poster{height:160px}}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt="清晨"><div><h1>清晨影视</h1><p>合法免费 · 公有领域与 CC 开放电影 · 能搜能播</p></div></header>
+<div class="wrap">
+<div class="notice">第一版说明：片源只用合法来源（Internet Archive 公有领域电影、CC 开放电影），逐片核到真实文件才播放；没有合法源的只显示资料并标记“暂时无法播放”，不虚构清晰度与字幕。账号云同步、评论、4K 全片库还没上线。收藏、历史、弹幕先存在本机。</div>
+<div class="search"><input id="q" type="search" placeholder="搜片名，如：诺斯费拉图 / Charade / 动画" aria-label="搜索影视"><button id="searchBtn">搜索</button></div>
+<nav class="tabs" id="tabs"></nav>
+<section id="playerBox">
+<div class="stage"><video id="video" controls playsinline preload="metadata"></video><div id="danmaku"></div></div>
+<div class="pinfo"><h3 id="pTitle"></h3><p id="pMeta"></p><p id="pStatus"></p></div>
+<div class="controls">
+<button id="favBtn">收藏</button>
+<button id="pipBtn">画中画</button>
+<select id="speed" aria-label="倍速"><option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select>
+<select id="subSel" aria-label="字幕"><option value="-1">字幕：关</option></select>
+<label>上传本地字幕<input id="subFile" type="file" accept=".srt,.vtt" hidden></label>
+<button id="dmToggle">弹幕：开</button>
+</div>
+<div class="dmrow"><select id="dmColor" aria-label="弹幕颜色"><option value="#ffffff">白色</option><option value="#ffe066">黄色</option><option value="#7bf1a8">绿色</option><option value="#ff9fb2">粉色</option></select><input id="dmText" maxlength="60" placeholder="发一条弹幕（存在本机）"><button id="dmSend">发送</button></div>
+</section>
+<h2 id="listTitle">精选合法可播</h2>
+<div id="list" class="grid"></div>
+<div id="empty" class="empty" style="display:none"></div>
+<h2>我的收藏</h2><div id="favs" class="grid"></div>
+<h2>观看历史</h2><div id="history" class="grid"></div>
+<footer>资料与播放源：Internet Archive（公有领域/CC，逐片许可以原站为准）、AniList（动漫资料，无播放源时标记暂时无法播放）。TMDB 需密钥且商用需授权，本版未接入。清晨工具箱：<a href="gong-ju-xiang.html">打开工具箱</a></footer>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const CATS=["全部","电影","电视剧","动漫","综艺","纪录片"];
+const CURATED=[
+{id:"HisGirlFriday-1940",title:"女友礼拜五",orig:"His Girl Friday",year:1940,cat:"电影",note:"经典喜剧，公有领域"},
+{id:"fw-murnaus-nosferatu-1922",title:"诺斯费拉图",orig:"Nosferatu",year:1922,cat:"电影",note:"黑白经典恐怖片，公有领域"},
+{id:"CarnivalOfSouls_823",title:"灵魂嘉年华",orig:"Carnival of Souls",year:1962,cat:"电影",note:"经典恐怖片，公有领域"},
+{id:"sintel-2010",title:"Sintel 寻龙少女",orig:"Sintel",year:2010,cat:"动漫",note:"Blender 开放电影，CC 授权"},
+{id:"steamboat-willie-1928-tmdbid-53565",title:"汽船威利",orig:"Steamboat Willie",year:1928,cat:"动漫",note:"早期动画，公有领域"},
+{id:"elephants-dream-orange-open-movie-project-studio-free-download-borrow-and-streaming-internet-archive",title:"大象之梦",orig:"Elephants Dream",year:2006,cat:"动漫",note:"第一部开放电影，CC 授权"},
+{id:"alpine-for-you-1951",title:"大力水手：阿尔卑斯之旅",orig:"Popeye: Alpine For You",year:1951,cat:"动漫",note:"经典卡通，公有领域"}
+];
+const CAT_QUERY={
+"电影":"collection:feature_films",
+"电视剧":"collection:classic_tv AND mediatype:movies",
+"动漫":"collection:animationandcartoons AND mediatype:movies",
+"综艺":"collection:prelinger AND mediatype:movies AND (variety OR show)",
+"纪录片":"collection:prelinger AND mediatype:movies"
+};
+let curCat="全部",current=null,dmOn=true,dmFired=new Set();
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function poster(id){return "https://archive.org/services/img/"+encodeURIComponent(id)}
+function card(item){
+ const b=document.createElement("button");b.className="card";
+ const playable=item.playable!==false;
+ b.innerHTML='<div class="poster">'+esc(item.title)+(item.id?'<img loading="lazy" alt="" src="'+poster(item.id)+'" onerror="this.remove()">':"")+'</div><div class="meta"><div class="t">'+esc(item.title)+'</div><div class="s">'+(item.year?esc(item.year)+" · ":"")+esc(item.cat||"")+'<br><span class="badge'+(playable?"":" warn")+'">'+(playable?"合法源 · 点开播放":"暂时无法播放")+'</span>'+esc(item.note||item.orig||"")+"</div></div>";
+ b.onclick=()=>openItem(item);return b;
+}
+function render(el,items,emptyText){
+ el.innerHTML="";items.forEach(i=>el.appendChild(card(i)));
+ if(el.id==="list"){$("empty").style.display=items.length?"none":"block";$("empty").textContent=emptyText||""}
+ if(!items.length&&el.id!=="list")el.innerHTML='<div class="empty">'+esc(emptyText||"暂无")+"</div>";
+}
+function renderMine(){
+ render($("favs"),store.get("qc_favs",[]),"还没有收藏，播放时点“收藏”");
+ render($("history"),store.get("qc_history",[]),"还没有观看历史");
+}
+async function archiveSearch(q,rows){
+ const fields=["identifier","title","year","description","licenseurl"];
+ const url="https://archive.org/advancedsearch.php?q="+encodeURIComponent(q)+fields.map(f=>"&fl[]="+f).join("")+"&sort[]=downloads+desc&rows="+(rows||24)+"&output=json";
+ const r=await fetch(url);if(!r.ok)throw new Error("Archive "+r.status);
+ const j=await r.json();return (j.response&&j.response.docs)||[];
+}
+async function loadCat(cat){
+ curCat=cat;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.textContent===cat));
+ const local=cat==="全部"?CURATED:CURATED.filter(i=>i.cat===cat);
+ $("listTitle").textContent=cat==="全部"?"精选合法可播":cat;
+ render($("list"),local,"");
+ if(cat==="全部")return;
+ try{
+  const docs=await archiveSearch(CAT_QUERY[cat],24);
+  const remote=docs.filter(d=>d.identifier&&d.title).map(d=>({id:d.identifier,title:d.title,year:d.year||"",cat,note:"Internet Archive 合法源"}));
+  const seen=new Set(local.map(i=>i.id));
+  render($("list"),local.concat(remote.filter(i=>!seen.has(i.id))),"该分类暂时没有查到合法源");
+ }catch(e){if(!local.length)render($("list"),[],"网络没连上片源库，稍后再试。精选片仍可点开。")}
+}
+async function doSearch(){
+ const q=$("q").value.trim();if(!q){loadCat(curCat);return}
+ $("listTitle").textContent="搜索："+q;render($("list"),[],"正在搜合法片源库…");
+ const local=CURATED.filter(i=>(i.title+i.orig).toLowerCase().includes(q.toLowerCase()));
+ let remote=[],anime=[];
+ try{const docs=await archiveSearch("mediatype:movies AND ("+q+")",24);
+  remote=docs.filter(d=>d.identifier&&d.title).map(d=>({id:d.identifier,title:d.title,year:d.year||"",cat:"电影",note:"Internet Archive 合法源"}));}catch(e){}
+ try{anime=await anilistSearch(q);}catch(e){}
+ const seen=new Set(local.map(i=>i.id));
+ const all=local.concat(remote.filter(i=>!seen.has(i.id)),anime);
+ render($("list"),all,"没搜到合法可播的。换个片名试试，或看精选。");
+}
+async function anilistSearch(q){
+ const query="query($s:String){Page(perPage:8){media(search:$s,type:ANIME,isAdult:false){id title{romaji native} seasonYear coverImage{large}}}}";
+ const r=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query,variables:{s:q}})});
+ if(!r.ok)throw new Error("AniList "+r.status);
+ const j=await r.json();const media=(j.data&&j.data.Page&&j.data.Page.media)||[];
+ return media.map(m=>({id:"",title:(m.title.native||m.title.romaji||"动漫资料"),orig:m.title.romaji||"",year:m.seasonYear||"",cat:"动漫",playable:false,note:"AniList 资料 · 合法播放源待接入"}));
+}
+function pickFile(files){
+ const vids=(files||[]).filter(f=>/\.mp4$/i.test(f.name||""));
+ if(!vids.length)return null;
+ const score=f=>{let s=0;const n=(f.name||"").toLowerCase(),fmt=(f.format||"").toLowerCase();
+  if(fmt.includes("h.264")||n.includes("512kb"))s+=3;if(n.includes("512kb"))s+=2;
+  const size=+f.size||0;if(size>20e6&&size<900e6)s+=2;if(size>=900e6)s-=2;return s};
+ return vids.sort((a,b)=>score(b)-score(a))[0];
+}
+async function openItem(item){
+ current=item;dmFired=new Set();
+ $("playerBox").style.display="block";$("playerBox").scrollIntoView({behavior:"smooth"});
+ $("pTitle").textContent=item.title;$("pMeta").textContent=[item.orig,item.year,item.cat,item.note].filter(Boolean).join(" · ");
+ const v=$("video");v.pause();v.removeAttribute("src");v.querySelectorAll("track").forEach(t=>t.remove());v.load();
+ $("subSel").innerHTML='<option value="-1">字幕：关</option>';
+ updateFavBtn();
+ if(!item.id||item.playable===false){$("pStatus").textContent="暂时无法播放：只有资料，还没有接入合法播放源。";return}
+ $("pStatus").textContent="正在核合法播放文件…";
+ try{
+  const r=await fetch("https://archive.org/metadata/"+encodeURIComponent(item.id));
+  if(!r.ok)throw new Error("metadata "+r.status);
+  const j=await r.json();const file=pickFile(j.files);
+  if(!file){$("pStatus").textContent="暂时无法播放：该片在片源库没有可直接播放的文件。原站：archive.org/details/"+item.id;return}
+  v.src="https://archive.org/download/"+encodeURIComponent(item.id)+"/"+file.name.split("/").map(encodeURIComponent).join("/");
+  const subs=(j.files||[]).filter(f=>/\.vtt$/i.test(f.name||""));
+  subs.forEach((s,i)=>{const t=document.createElement("track");t.kind="subtitles";t.label="字幕"+(i+1);t.srclang="und";
+   t.src="https://archive.org/download/"+encodeURIComponent(item.id)+"/"+s.name.split("/").map(encodeURIComponent).join("/");
+   v.appendChild(t);const o=document.createElement("option");o.value=i;o.textContent="字幕："+s.name;$("subSel").appendChild(o)});
+  const mb=file.size?Math.round(file.size/1048576)+"MB":"";
+  $("pStatus").textContent="合法源：Internet Archive · 文件 "+file.name+(mb?" · "+mb:"")+(subs.length?" · 自带字幕轨 "+subs.length+" 条，可在上方切换":" · 该片暂无字幕轨，可上传本地字幕");
+  const prog=store.get("qc_progress",{})[item.id];
+  v.onloadedmetadata=()=>{if(prog&&prog>10&&prog<v.duration-10)v.currentTime=prog};
+  v.play().catch(()=>{});
+  pushHistory(item);
+ }catch(e){$("pStatus").textContent="播放源没连上（网络或原站问题），稍后再试。原站：archive.org/details/"+item.id}
+}
+function pushHistory(item){
+ let h=store.get("qc_history",[]).filter(i=>i.id!==item.id);h.unshift(item);store.set("qc_history",h.slice(0,24));renderMine();
+}
+function updateFavBtn(){
+ const favs=store.get("qc_favs",[]);const on=current&&favs.some(i=>i.id===current.id&&current.id);
+ $("favBtn").textContent=on?"已收藏（点取消）":"收藏";
+}
+$("favBtn").onclick=()=>{if(!current||!current.id)return;let f=store.get("qc_favs",[]);
+ f=f.some(i=>i.id===current.id)?f.filter(i=>i.id!==current.id):[current].concat(f);
+ store.set("qc_favs",f.slice(0,60));updateFavBtn();renderMine()};
+$("speed").onchange=e=>{$("video").playbackRate=+e.target.value};
+$("pipBtn").onclick=async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else await $("video").requestPictureInPicture()}catch(e){alert("这个浏览器不支持画中画")}};
+$("subSel").onchange=e=>{const idx=+e.target.value;[...$("video").textTracks].forEach((t,i)=>t.mode=i===idx?"showing":"disabled")};
+$("subFile").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;let text=await f.text();
+ if(/\.srt$/i.test(f.name))text="WEBVTT\n\n"+text.replace(/\r/g,"").replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g,"$1.$2");
+ const v=$("video");const t=document.createElement("track");t.kind="subtitles";t.label="本地字幕";t.srclang="zh";
+ t.src=URL.createObjectURL(new Blob([text],{type:"text/vtt"}));v.appendChild(t);
+ const idx=v.textTracks.length-1;const o=document.createElement("option");o.value=idx;o.textContent="字幕：本地上传";$("subSel").appendChild(o);
+ $("subSel").value=idx;$("subSel").dispatchEvent(new Event("change"));
+};
+function showDm(text,color){
+ if(!dmOn)return;const d=document.createElement("div");d.className="dm";d.textContent=text;d.style.color=color||"#fff";
+ d.style.top=(4+Math.random()*55)+"%";$("danmaku").appendChild(d);setTimeout(()=>d.remove(),8200);
+}
+$("dmSend").onclick=()=>{
+ const text=$("dmText").value.trim();if(!text||!current)return;
+ const color=$("dmColor").value;showDm(text,color);$("dmText").value="";
+ const key="qc_dm_"+(current.id||current.title);const arr=store.get(key,[]);
+ arr.push({t:Math.floor($("video").currentTime||0),text,color});store.set(key,arr.slice(-300));
+};
+$("dmText").addEventListener("keydown",e=>{if(e.key==="Enter")$("dmSend").click()});
+$("dmToggle").onclick=()=>{dmOn=!dmOn;$("dmToggle").textContent="弹幕："+(dmOn?"开":"关");if(!dmOn)$("danmaku").innerHTML=""};
+$("video").addEventListener("timeupdate",()=>{
+ const v=$("video");if(!current||!current.id)return;
+ if(Math.floor(v.currentTime)%5===0){const p=store.get("qc_progress",{});p[current.id]=v.currentTime;store.set("qc_progress",p)}
+ const arr=store.get("qc_dm_"+current.id,[]);
+ arr.forEach((d,i)=>{if(Math.abs(v.currentTime-d.t)<0.6&&!dmFired.has(i)){dmFired.add(i);showDm(d.text,d.color)}});
+});
+$("video").addEventListener("error",()=>{if($("video").src)$("pStatus").textContent="播放失败：文件或网络问题，换一部或稍后再试。"});
+CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>loadCat(c);$("tabs").appendChild(b)});
+$("searchBtn").onclick=doSearch;
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
+loadCat("全部");renderMine();
+</script>
+</body>
+</html>
