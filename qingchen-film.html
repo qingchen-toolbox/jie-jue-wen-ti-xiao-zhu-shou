@@ -58,8 +58,12 @@ a{color:#15803d}
 <a href="https://www.yangshipin.cn/" target="_blank" rel="noopener">央视频<span>央视剧集、直播，免费看</span></a>
 <a href="https://www.ixigua.com/" target="_blank" rel="noopener">西瓜视频<span>影视解说与免费长视频</span></a>
 <a href="https://www.bilibili.com/" target="_blank" rel="noopener">哔哩哔哩<span>动漫、影视、免费专区</span></a>
-<a href="https://www.hongguoduanju.com/" target="_blank" rel="noopener">红果短剧<span>免费短剧</span></a>
+<a href="https://www.hongguoduanju.com/" target="_blank" rel="noopener">红果短剧<span>短剧免费看全集，有广告</span></a>
+<a href="https://www.mgtv.com/" target="_blank" rel="noopener">芒果TV<span>免费专区、限时免费剧集</span></a>
+<a href="https://www.miguvideo.com/" target="_blank" rel="noopener">咪咕视频<span>部分影视、卫视直播免费</span></a>
+<a href="https://www.1905.com/" target="_blank" rel="noopener">1905电影网<span>CCTV6官网，免费电影专区</span></a>
 </div>
+<p class="notice">短剧还能装“河马剧场”（点众科技出品，应用商店搜全名核对开发者）：短剧、漫剧免费看全集，有广告，会员只是免广告，不用开。上面各平台新剧是否免费以播放页标注为准，标 VIP 的不用开。</p>
 <div class="search"><input id="q" type="search" placeholder="搜片名，如：诺斯费拉图 / Charade / 动画" aria-label="搜索影视"><button id="searchBtn">搜索</button></div>
 <nav class="tabs" id="tabs"></nav>
 <section id="playerBox">
@@ -164,7 +168,7 @@ async function doSearch(){
  try{anime=await anilistSearch(q);}catch(e){}
  const seen=new Set(local.map(i=>i.id));
  const all=local.concat(remote.filter(i=>!seen.has(i.id)),anime);
- render($("list"),all,"");if(!all.length)$("empty").innerHTML="没搜到合法可播的。新剧版权在正规平台，去免费入口找：<br><a href=\"https://www.yangshipin.cn/\" target=\"_blank\" rel=\"noopener\">央视频</a> · <a href=\"https://www.ixigua.com/\" target=\"_blank\" rel=\"noopener\">西瓜视频</a> · <a href=\"https://www.bilibili.com/\" target=\"_blank\" rel=\"noopener\">哔哩哔哩</a> · <a href=\"https://www.hongguoduanju.com/\" target=\"_blank\" rel=\"noopener\">红果短剧</a>";
+ render($("list"),all,"");if(!all.length)$("empty").innerHTML="没搜到合法可播的。新剧版权在正规平台，去免费入口找：<br><a href=\"https://www.yangshipin.cn/\" target=\"_blank\" rel=\"noopener\">央视频</a> · <a href=\"https://www.ixigua.com/\" target=\"_blank\" rel=\"noopener\">西瓜视频</a> · <a href=\"https://www.bilibili.com/\" target=\"_blank\" rel=\"noopener\">哔哩哔哩</a> · <a href=\"https://www.hongguoduanju.com/\" target=\"_blank\" rel=\"noopener\">红果短剧</a> · <a href=\"https://www.mgtv.com/\" target=\"_blank\" rel=\"noopener\">芒果TV</a> · <a href=\"https://www.miguvideo.com/\" target=\"_blank\" rel=\"noopener\">咪咕视频</a> · <a href=\"https://www.1905.com/\" target=\"_blank\" rel=\"noopener\">1905电影网</a>";
 }
 async function anilistSearch(q){
  const query="query($s:String){Page(perPage:8){media(search:$s,type:ANIME,isAdult:false){id title{romaji native} seasonYear coverImage{large}}}}";

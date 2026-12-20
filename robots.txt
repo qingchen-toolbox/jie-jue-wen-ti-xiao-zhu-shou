@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://qingchen-toolbox.github.io/jie-jue-wen-ti-xiao-zhu-shou/sitemap.xml
